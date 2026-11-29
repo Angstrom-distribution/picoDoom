@@ -67,4 +67,20 @@ The display driver's `present_dma` switch moves the copy to DMA. It gave no gain
 
 The series had three rounds of each variant after a warm-up run, and a run counts only if its counters agree with its label. The third DMA run (25.91 fps) is left out because its picowl ticks (4,827) and Doom's system time (15.6 s) are those of a CPU run, and its kworker counter went negative, which is a sampling error. The second CPU run (26.68 fps) is left out because it had 3,671 voluntary context switches where every other run had 10,900 to 12,100, so it did not run the same workload. With all three runs of each, the means are 25.7 (DMA) against 26.1. The runs started with the board between 84 and 88 % idle, below the gate of the other runs.
 
-Not measured: the h3900 and the hx4700 under a compositor, the separate gain of each present option, and the music on a device.
+### Long runs
+
+Runs of 180 s (h2200) and 350 s (h5550) of the Freedoom title and demo loop under picowl 0.7.2, thread audio, Master volume 10 %. Frames per second are the `DG_PresentStats` draws over the run time; CPU is the share of one core from /proc. The h2200 never reached an idle gate of 99 % (6.7 to 7.7 % busy before each start), so these show that the runs complete and do not rank the options [meas].
+
+| device and case | frames per second | picodoom CPU | xruns | underruns |
+|---|---|---|---|---|
+| h2200 fullscreen portrait | 20.9 | 55 % | 26 | 0 |
+| h2200 fullscreen portrait, `-nosound` | 21.9 | 52 % | | |
+| h2200 fullscreen landscape (software rotation) | 16.2 | 48 % | 148 | 0 |
+| h2200 windowed portrait, two runs | 24.4 and 23.1 | 57 % and 59 % | 2 and 9 | 0 |
+| h2200 windowed landscape | 25.4 | 62 % | 5 | 0 |
+| h5550 tiled under a terminal, git181 | 29.8 | 57.8 % | 2 | 0 |
+| h5550 tiled under a terminal, git182 | 30.0 | 57.9 % | 1 | 0 |
+
+One windowed portrait run on the h2200 lost its audio thread after 9.5 s (`audio thread stopped: Input/output error`) and played on silent; the repeat and the other runs did not. The cause is not found. The h5550 runs had no music pack.
+
+Not measured: the h3900 and the hx4700 under a compositor, the separate gain of each present option, and the music cost on a device.

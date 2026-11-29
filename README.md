@@ -18,9 +18,10 @@ The command line options are in [docs/options.md](docs/options.md), building in 
 <img src="docs/img/h2200-doom-game.svg" width="240" alt="Doom running alone on an iPAQ h2200, with the 4:3 picture centred.">
 <img src="docs/img/h2200-doom-landscape.svg" width="354" alt="Doom running alone on an iPAQ h2200 turned to landscape.">
 <img src="docs/img/h2200-doom-tiled.svg" width="240" alt="Doom in the lower tile of an iPAQ h2200 with a terminal above it.">
+<img src="docs/img/h5550-doom-tiled.svg" width="240" alt="Doom in the lower tile of an iPAQ h5550 with a terminal above it.">
 </p>
 
-<!-- The pictures on the glass are captures from an iPAQ h2200 under picowl 0.7.2, playing Freedoom 0.13.0; the tiled one shows the panel, a Havoc terminal and the game window. The iPAQ drawing is CC-BY-SA-4.0, see LICENSES/CC-BY-SA-4.0.txt. -->
+<!-- The pictures on the glass are captures from an iPAQ h2200 (the h5550 one from an iPAQ h5550) under picowl 0.7.2, playing Freedoom 0.13.0; the tiled ones show the panel, a Havoc terminal and the game window. The iPAQ drawing is CC-BY-SA-4.0, see LICENSES/CC-BY-SA-4.0.txt. -->
 
 <p>
 <img src="docs/img/startup-melt.svg" width="240" alt="The Freedoom title screen, the screen melting away, and the first level, in an iPAQ h2200.">
@@ -31,7 +32,7 @@ The command line options are in [docs/options.md](docs/options.md), building in 
 
 ## Status
 
-There is no release yet. The table says what works and where it was verified.
+This is version 0.1.0. The table says what works and where it was verified.
 
 | area | state | verified where |
 |---|---|---|
@@ -39,9 +40,10 @@ There is no release yet. The table says what works and where it was verified.
 | Present options (`-present-direct`, `-presentmode new`, `-damage rows`) | working, off by default | host tests: the new converter equals the old one on 7,156 demo frames in 18 geometries, and a model of the compositor finds no stale pixels in 200,383 commits; on the h2200 in fullscreen with `-audio-mode tick`, 28.2 frames per second against 25.3 without them in portrait and 22.7 against 20.1 in landscape |
 | Sound effects, thread mode | working | listened to on the h2200, where it costs 5 to 8 % of the frame rate ([docs/performance.md](docs/performance.md)); host test of the mixer against a 64-bit reference, bit for bit, native and under qemu-arm-static |
 | Sound effects, tick mode | working, off by default | host tests on a fake PCM device including stalls; on the h2200 fullscreen 2.8 % (portrait) and 5.0 % (landscape) faster than thread mode |
-| Music | built, not run on a device (the h2200 benchmarks ran the music code without a pack) | host tests with a Freedoom pack, and a qemu run that is bit-identical to the rendered track |
+| Music | working with a rendered Freedoom pack | played on the h2200 (title and E1M6 tracks heard in 180 s runs); not run with a pack from a commercial WAD | host tests with a Freedoom pack, and a qemu run that is bit-identical to the rendered track |
 | The 2019 and later Doom and Doom II IWADs, SIGIL, SIGIL II, a clear error for files that cannot run | working, with the limits in [docs/wads.md](docs/wads.md) | headless runs of every IWAD and add-on of the author; host tests on synthetic files; Freedoom frames and demo lengths unchanged. Not run on a device |
 | Texture column cache and draw-loop locals | working | h2200 timedemo: 56.4 to 67.8 frames per second headless |
+| h5550 | working | 350 s Freedoom title and demo loop under picowl, tiled: about 30 frames per second, 57.9 % CPU, 1 xrun, no crash |
 | h3900 and hx4700 | not measured with these changes | the h3900 ran the engine benchmarks without the Wayland back end |
 
 ## Licence
