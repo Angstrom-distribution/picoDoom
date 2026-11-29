@@ -1,8 +1,9 @@
-# CHANGES SINCE DOOMGENERIC, UNRELEASED:
+# CHANGES WITH 0.1.0:
 
-        There is no release yet. This section lists what PicoDoom adds
-        to doomgeneric, from commit e257a09 of ozkl/doomgeneric. Part
-        of it has not run on a device; Status says which.
+        PicoDoom 0.1.0 is the first release. It lists what PicoDoom
+        adds to doomgeneric, from commit e257a09 of ozkl/doomgeneric.
+        It has run on an iPAQ h2200 and an iPAQ h5550 under picowl;
+        part of it has not run on a device, and Status says which.
 
 ##        Engine fixes:
 
@@ -45,7 +46,8 @@
           game alone with the 4:3 picture centred, the same turned to
           landscape, and the game in the lower tile with a terminal
           above it, in the iPAQ h2200 frame. They are captures from an
-          iPAQ h2200 under picowl 0.7.2.
+          iPAQ h2200 under picowl 0.7.2. docs/img/h5550-doom-tiled.svg
+          shows the same tiled layout on an iPAQ h5550.
 
 ##        Renderer:
 
@@ -116,9 +118,29 @@
         * Run on an iPAQ h2200 under picowl: the Wayland back end, the
           present options, sound effects in thread and tick mode, the
           renderer changes. README.md has the table and
-          docs/performance.md the measurements.
+          docs/performance.md the measurements. Runs of 180 s on the
+          h2200 with Freedoom, thread audio and a rendered music pack:
+          20.9 frames per second fullscreen portrait (26 xruns), 16.2
+          fullscreen landscape (148 xruns, picowl on software
+          rotation), 23.1 and 24.4 windowed portrait, 25.4 windowed
+          landscape; no crash, no underrun.
 
-        * Not run on a device: music (the device runs had no pack), and
+        * Run on an iPAQ h5550 under picowl 0.7.2: package git182, the
+          Freedoom title and demo loop for 350 s with the terminal
+          tiled above, thread audio, no music pack. 10,490 draws (about
+          30 per second), 57.9 percent CPU, 1 xrun, 0 underruns, no
+          crash. The earlier package git181 drew 10,449 frames at 57.8
+          percent with 2 xruns.
+
+        * Seen once and not reproduced: on the h2200 the audio thread
+          of one windowed portrait run stopped after 9.5 s with an
+          input/output error and the game went on without sound.
+          Not run: hand-played gameplay, and music from the owner's
+          IWAD.
+
+        * Not run on a device: music from a pack rendered from a
+          commercial WAD (the h2200 played a Freedoom pack, the h5550
+          had no pack), and
           everything under Game data: the re-release IWADs, SIGIL and
           SIGIL II, Master Levels and No Rest for the Living, the
           cropped wide patches and the WAD inspection. They ran
