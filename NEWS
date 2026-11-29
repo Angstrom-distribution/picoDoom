@@ -38,14 +38,14 @@
           is skipped (-damage-rects, -damage-noskip). The settings and
           counters are printed at start and exit.
 
-          The pictures docs/img/h2200-container-doom-title.svg,
-          docs/img/h2200-container-doom-game.svg and
-          docs/img/h2200-container-doom-tiled.svg show the Freedoom
-          title, the game alone with the 4:3 picture centred, and the
-          game in the top tile with a terminal under it, in the iPAQ
-          h2200 frame. They are renders from a headless picowl in a
-          container, not device captures. The tiled one shows the
-          window following a size the compositor sets.
+          The pictures docs/img/h2200-doom-title.svg,
+          docs/img/h2200-doom-game.svg,
+          docs/img/h2200-doom-landscape.svg and
+          docs/img/h2200-doom-tiled.svg show the Freedoom title, the
+          game alone with the 4:3 picture centred, the same turned to
+          landscape, and the game in the lower tile with a terminal
+          above it, in the iPAQ h2200 frame. They are captures from an
+          iPAQ h2200 under picowl 0.7.2.
 
 ##        Renderer:
 
