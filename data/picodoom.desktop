@@ -1,0 +1,13 @@
+# SPDX-FileCopyrightText: Koen Kooi
+# SPDX-License-Identifier: GPL-2.0-or-later
+[Desktop Entry]
+Type=Application
+Name=picoDoom
+GenericName=Doom engine
+Comment=Play Doom on a small handheld
+Exec=picodoom
+TryExec=picodoom
+Icon=picodoom
+Terminal=false
+Categories=Game;ActionGame;
+StartupWMClass=doomgeneric
