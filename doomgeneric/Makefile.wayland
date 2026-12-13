@@ -35,7 +35,13 @@ WAYLAND_CFLAGS += -I$(OBJDIR)
 SRC_DOOM = dummy.o am_map.o doomdef.o doomstat.o dstrings.o d_event.o d_items.o d_iwad.o d_wadinfo.o d_loop.o d_main.o d_mode.o d_net.o f_finale.o f_wipe.o g_game.o hu_lib.o hu_stuff.o info.o i_cdmus.o i_endoom.o i_joystick.o i_scale.o i_sndmix.o i_alsapcm.o i_alsatick.o i_alsasound.o i_alsamusic.o i_musindex.o i_musdec_flac.o i_musplay.o i_sound.o i_system.o i_timer.o memio.o m_argv.o m_bbox.o m_cheat.o m_config.o m_controls.o m_fixed.o m_menu.o m_misc.o m_random.o p_ceilng.o p_doors.o p_enemy.o p_floor.o p_inter.o p_lights.o p_map.o p_maputl.o p_mobj.o p_plats.o p_pspr.o p_saveg.o p_setup.o p_sight.o p_spec.o p_switch.o p_telept.o p_tick.o p_user.o r_bsp.o r_data.o r_draw.o r_main.o r_plane.o r_segs.o r_sky.o r_things.o sha1.o sounds.o statdump.o st_lib.o st_stuff.o s_sound.o tables.o v_video.o wi_stuff.o w_checksum.o w_file.o w_main.o w_wad.o z_zone.o w_file_stdc.o i_input.o i_video.o doomgeneric.o doomgeneric_wayland.o dg_present.o xdg-shell-protocol.o idle-inhibit-unstable-v1-protocol.o
 OBJS += $(addprefix $(OBJDIR)/, $(SRC_DOOM))
 
-.PHONY: all clean print
+PREFIX ?= /usr
+BINDIR ?= $(PREFIX)/bin
+DATADIR ?= $(PREFIX)/share
+ICON_SIZES = 16x16 22x22 24x24 32x32 48x48 64x64 128x128
+DATA_SRC = ../data
+
+.PHONY: all clean print install uninstall
 
 all:	 $(OUTPUT)
 
@@ -83,3 +89,22 @@ $(OBJDIR)/%.o:	%.c
 
 print:
 	@echo OBJS: $(OBJS)
+
+# The binary is installed as picodoom; the build output keeps the upstream name.
+install: $(OUTPUT)
+	mkdir -p $(DESTDIR)$(BINDIR)
+	install -m 755 $(OUTPUT) $(DESTDIR)$(BINDIR)/picodoom
+	mkdir -p $(DESTDIR)$(DATADIR)/applications
+	install -m 644 $(DATA_SRC)/picodoom.desktop $(DESTDIR)$(DATADIR)/applications/picodoom.desktop
+	mkdir -p $(DESTDIR)$(DATADIR)/icons/hicolor/scalable/apps
+	install -m 644 $(DATA_SRC)/icons/hicolor/scalable/apps/picodoom.svg $(DESTDIR)$(DATADIR)/icons/hicolor/scalable/apps/picodoom.svg
+	for s in $(ICON_SIZES); do \
+		mkdir -p $(DESTDIR)$(DATADIR)/icons/hicolor/$$s/apps; \
+		install -m 644 $(DATA_SRC)/icons/hicolor/$$s/apps/picodoom.png $(DESTDIR)$(DATADIR)/icons/hicolor/$$s/apps/picodoom.png; \
+	done
+
+uninstall:
+	rm -f $(DESTDIR)$(BINDIR)/picodoom
+	rm -f $(DESTDIR)$(DATADIR)/applications/picodoom.desktop
+	rm -f $(DESTDIR)$(DATADIR)/icons/hicolor/scalable/apps/picodoom.svg
+	for s in $(ICON_SIZES); do rm -f $(DESTDIR)$(DATADIR)/icons/hicolor/$$s/apps/picodoom.png; done

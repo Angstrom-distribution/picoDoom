@@ -10,6 +10,8 @@ make -f Makefile.wayland
 ./doomgeneric -iwad freedoom1.wad
 ```
 
+`make -f Makefile.wayland install` installs the binary as `picodoom`, the launcher entry and the icons under `DESTDIR`, `PREFIX` (default `/usr`), `BINDIR` and `DATADIR`. The entry starts `picodoom` without arguments; the engine finds Freedoom in `/usr/share/games/doom`. `uninstall` removes them again. The entry sets `StartupWMClass=doomgeneric`, the default of `-appid`.
+
 On an ARM host add `CFLAGS="-O2 -fsigned-char"`: the engine assumes a signed `char`.
 
 For a handheld the build is static and not position independent, with the flags the benchmarks used:
