@@ -48,3 +48,12 @@ path = [
 ]
 SPDX-FileCopyrightText = "Id Software, Inc.; the doomgeneric authors"
 SPDX-License-Identifier = "LicenseRef-IdSoftware-artwork"
+
+[[annotations]]
+path = [
+  "data/**",
+  "docs/img/picodoom-icon*.png",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Koen Kooi"
+SPDX-License-Identifier = "GPL-2.0-or-later"

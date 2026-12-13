@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-FileCopyrightText: Koen Kooi -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
+<!-- picoDoom icon: a red targeting frame with a yellow centre on a dark tile.
+     All edges sit on multiples of 4 units, so they land on whole pixels at
+     16, 32, 48, 64 and 128 px. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <rect x="4" y="4" width="56" height="56" fill="#1f2328"/>
+  <g fill="#e5483b">
+    <rect x="12" y="12" width="16" height="4"/>
+    <rect x="12" y="12" width="4" height="16"/>
+    <rect x="36" y="12" width="16" height="4"/>
+    <rect x="48" y="12" width="4" height="16"/>
+    <rect x="12" y="48" width="16" height="4"/>
+    <rect x="12" y="36" width="4" height="16"/>
+    <rect x="36" y="48" width="16" height="4"/>
+    <rect x="48" y="36" width="4" height="16"/>
+  </g>
+  <rect x="28" y="28" width="8" height="8" fill="#f2c94c"/>
+</svg>
