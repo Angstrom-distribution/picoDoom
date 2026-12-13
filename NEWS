@@ -1,3 +1,24 @@
+# CHANGES WITH 0.1.1:
+
+        PicoDoom 0.1.1 adds a launcher entry and an install rule. The
+        game itself is the same as 0.1.0.
+
+##        Build and packaging:
+
+        * Makefile.wayland has install and uninstall targets (DESTDIR,
+          PREFIX, BINDIR, DATADIR). The binary is installed as picodoom.
+
+        * data/picodoom.desktop gives the picowl panel launcher, and any
+          other desktop-file launcher, an entry named picoDoom. It starts
+          picodoom, which finds Freedoom in /usr/share/games/doom, and
+          matches the window by the app_id doomgeneric.
+
+        * The icon is a D in the angular lettering of the 1993 Doom logo,
+          in the colours of the release logo, in PNG at 16, 22, 24, 32, 48,
+          64 and 128 px and as SVG. It is drawn for this project: the
+          angles and proportions were measured from the logo and the shape
+          constructed from them, no pixel of the logo or of a game is used.
+
 # CHANGES WITH 0.1.0:
 
         PicoDoom 0.1.0 is the first release. It lists what PicoDoom
