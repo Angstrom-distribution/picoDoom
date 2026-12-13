@@ -32,7 +32,7 @@ The command line options are in [docs/options.md](docs/options.md), building in 
 
 ## Status
 
-This is version 0.1.0. The table says what works and where it was verified.
+This is version 0.1.1. The table says what works and where it was verified.
 
 | area | state | verified where |
 |---|---|---|
