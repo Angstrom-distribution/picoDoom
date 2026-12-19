@@ -1,6 +1,6 @@
 # Game data
 
-PicoDoom needs a WAD: the game data of Doom or of a compatible game. The repository holds none. A WAD is given with `-iwad`, or found by its usual file name. Add-ons are loaded with `-file`. Tests use synthetic files and Freedoom.
+PicoDoom needs a WAD: the game data of Doom or of a compatible game. The repository holds none. A WAD is given with `-iwad`, or found by its usual file name in the current directory, `DOOMWADDIR`, `DOOMWADPATH`, `/usr/share/games/doom` and `/usr/local/share/games/doom`. Add-ons are loaded with `-file`. Tests use synthetic files and Freedoom.
 
 ## What runs
 
