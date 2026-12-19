@@ -508,7 +508,6 @@ static GameMission_t IdentifyIWADByName(char *name, int mask)
     return mission;
 }
 
-#if ORIGCODE
 //
 // Add directories from the list in the DOOMWADPATH environment variable.
 //
@@ -558,7 +557,6 @@ static void AddDoomWadPath(void)
     }
 }
 
-#endif
 
 //
 // Build a list of IWAD files
@@ -613,7 +611,28 @@ static void BuildIWADDirList(void)
 
 #endif
 #else
+    // The current directory first, as Doom always does, then DOOMWADDIR,
+    // DOOMWADPATH and the places distributions install WADs in. A game
+    // started from a launcher has no useful current directory.
+
+    char *doomwaddir = getenv("DOOMWADDIR");
+
+    if (iwad_dirs_built)
+    {
+        return;
+    }
+
     AddIWADDir (FILES_DIR);
+
+    if (doomwaddir != NULL)
+    {
+        AddIWADDir(doomwaddir);
+    }
+
+    AddDoomWadPath();
+
+    AddIWADDir("/usr/share/games/doom");
+    AddIWADDir("/usr/local/share/games/doom");
 
     // Don't run this function again.
 
